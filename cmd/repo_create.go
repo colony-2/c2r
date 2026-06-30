@@ -75,7 +75,10 @@ func newRepoCreateCommand() *cobra.Command {
 }
 
 func runRepoCreate(cmd *cobra.Command, opts repoCreateOptions, rawName string) error {
-	cfg, err := forge.Parse(rootOpts.forgeURI, rootOpts.token)
+	cfg, err := forge.Resolve(forge.ResolveOptions{
+		ForgeURI:      rootOpts.forgeURI,
+		TokenOverride: rootOpts.token,
+	})
 	if err != nil {
 		return err
 	}
@@ -110,7 +113,7 @@ func runRepoCreate(cmd *cobra.Command, opts repoCreateOptions, rawName string) e
 		return writeRepoCreateOutput(cmd, out)
 	}
 	if cfg.Token == "" {
-		return errors.New("token is required for repository creation; set --token, C2R_TOKEN, or token=env:NAME in the forge URI")
+		return errors.New("token is required for repository creation; set --token, C2R_TOKEN, token=env:NAME in the forge URI, or sign in with a supported local credential helper")
 	}
 
 	client, err := forge.NewClient(cfg)

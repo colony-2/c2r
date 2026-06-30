@@ -21,6 +21,7 @@ type Config struct {
 	Token       string `json:"-"`
 	TokenSource string `json:"-"`
 	Username    string `json:"username,omitempty"`
+	ForgeSource string `json:"-"`
 }
 
 // RedactedConfig is safe to write to command output.
@@ -32,6 +33,7 @@ type RedactedConfig struct {
 	TokenSet    bool   `json:"token_set"`
 	TokenSource string `json:"token_source"`
 	Username    string `json:"username,omitempty"`
+	ForgeSource string `json:"forge_source,omitempty"`
 }
 
 // Redacted returns a copy of the config safe for command output.
@@ -44,6 +46,7 @@ func (c Config) Redacted() RedactedConfig {
 		TokenSet:    c.Token != "",
 		TokenSource: c.TokenSource,
 		Username:    c.Username,
+		ForgeSource: c.ForgeSource,
 	}
 }
 
